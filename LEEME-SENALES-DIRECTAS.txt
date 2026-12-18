@@ -1,0 +1,5 @@
+LUCHO VISIÓN PERÚ · SEÑALES DIRECTAS
+
+Conserva el catálogo de cinco países y suma señales directas de respaldo solo cuando no aparezcan ya en las listas. Al seleccionar un canal de video, se reproduce en el visor de Lucho Visión; esta versión no abre portales externos.
+
+La disponibilidad cambia según la emisora, ubicación y estado del servidor. Usa «Verificar señal» para probar los canales que tengas visibles y «Ocultar sin señal» para filtrar los que no respondan en ese momento.

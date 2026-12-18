@@ -1,0 +1,9 @@
+Lucho Visión Perú — paquete PWA listo para GitHub Pages
+
+NO borres el repositorio. Descomprime este ZIP y reemplaza/sube todos sus archivos a la raíz del repositorio existente Luchovisionperu. Deja cada archivo al mismo nivel; no los pongas dentro de otra carpeta. Publica los cambios.
+
+Dirección publicada esperada: https://lrosas25pi-del.github.io/Luchovisionperu/
+
+Comprobación: el manifiesto debe abrirse en /manifest.webmanifest y mostrar dos iconos. Deben abrirse estas imágenes: /LuchoVisionPeru-icon-192.png y /LuchoVisionPeru-icon-512.png. Después de publicar, abre la web en el celular y recarga; la barra superior y el visor de video quedan visibles al deslizar el listado.
+
+Android: abre la URL de arriba en Chrome y elige ⋮ → Instalar. iPhone: abre la URL en Safari → Compartir → Añadir a pantalla de inicio.

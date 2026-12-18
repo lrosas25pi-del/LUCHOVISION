@@ -1,0 +1,9 @@
+Lucho Visión Perú — instalación para Android y iPhone
+
+1. Extrae todos los archivos de este ZIP directamente en la raíz de la publicación de GitHub Pages, al mismo nivel que index.html. Conserva los nombres y no pongas los iconos dentro de una subcarpeta.
+2. Publica los cambios y espera a que GitHub Pages termine.
+3. Comprueba que las direcciones LuchoVisionPeru-icon-192.png y LuchoVisionPeru-icon-512.png abran imágenes, sin error 404.
+4. Android: abre la página en Chrome y selecciona ⋮ → Instalar.
+5. iPhone/iPad: abre la página en Safari, toca Compartir y selecciona “Añadir a pantalla de inicio”.
+
+La interfaz se puede abrir sin conexión después de cargarla, pero las señales en vivo requieren internet. Este paquete móvil es una PWA; no es un APK ni una app firmada para App Store.
