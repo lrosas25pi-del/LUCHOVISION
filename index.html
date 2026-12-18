@@ -836,8 +836,8 @@ function urlM3U(code){
 const CANALES_RESPALDO = [
   { name: 'TV Perú',            country: 'Perú',      group: 'General',   url: 'https://cdnh4.iblups.com/hls/tvperu.m3u8' },
   { name: 'TV Perú Noticias',   country: 'Perú',      group: 'Noticias',  url: 'https://cdnh4.iblups.com/hls/tvperunoticias.m3u8' },
-  { name: 'América TV',         country: 'Perú',      group: 'General',   url: 'https://stream.americatv.com.pe/live/americatv.m3u8' },
-  { name: 'Willax TV',          country: 'Perú',      group: 'Noticias',  url: 'https://cdnh4.iblups.com/hls/willaxtv.m3u8' },
+  { name: 'América TV',         country: 'Perú',      group: 'General',   url: 'https://live-zlr1.tv360.bitel.com.pe/bitel/americatv/playlist.m3u8' },
+  { name: 'Willax TV',          country: 'Perú',      group: 'Noticias',  url: 'https://live-evg7.tv360.bitel.com.pe/bitel/willax_abr/playlist.m3u8' },
   { name: 'Exitosa TV',         country: 'Perú',      group: 'Noticias',  url: 'https://cdnh4.iblups.com/hls/exitosanoticias.m3u8' },
   { name: 'Canal N',            country: 'Perú',      group: 'Noticias',  url: 'https://cdnh4.iblups.com/hls/canaln.m3u8' },
   { name: 'France 24 Español',  country: 'Francia',   group: 'Noticias',  url: 'https://static.france24.com/live/F24_ES_LO_HLS/live_web.m3u8' },
@@ -1316,6 +1316,13 @@ async function cargarCanales(){
         todos.push({ ...c, url, logo: urlSegura(c.logo) || '' });
         urlsVistas.add(url);
       }
+    });
+    /* En GitHub Pages (HTTPS), los navegadores bloquean streams HTTP mixtos.
+       Prioriza las señales HTTPS conocidas para estos canales peruanos. */
+    todos.forEach(c => {
+      const nombre = (c.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      if (/willax/.test(nombre)) c.url = 'https://live-evg7.tv360.bitel.com.pe/bitel/willax_abr/playlist.m3u8';
+      else if (/america\s+(television|tv)/.test(nombre)) c.url = 'https://live-zlr1.tv360.bitel.com.pe/bitel/americatv/playlist.m3u8';
     });
     todos.sort((a, b) => {
       if (a.country !== b.country) return a.country.localeCompare(b.country);
@@ -2132,7 +2139,7 @@ cargarDatosPerfil();
 actualizarOffline();
 cargarCanales();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));}</script>
 </body>
 </html>
 
